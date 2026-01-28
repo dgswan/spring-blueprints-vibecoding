@@ -1,11 +1,15 @@
 package org.blueprint.springblueprints.service.impl;
 
+import lombok.SneakyThrows;
 import org.blueprint.springblueprints.config.ApplicationConfiguration;
-import org.junit.jupiter.api.BeforeEach;
+import org.blueprint.springblueprints.service.CdnService;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 import java.io.File;
 import java.io.IOException;
@@ -16,21 +20,16 @@ import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@ExtendWith(MockitoExtension.class)
+@SpringBootTest(classes = AzureCdnServiceImpl.class)
+@EnableConfigurationProperties(ApplicationConfiguration.class)
 class AzureCdnServiceImplTest {
 
-    @Mock
-    private ApplicationConfiguration applicationConfiguration;
-
+    @Autowired
     private AzureCdnServiceImpl azureCdnService;
 
-    @BeforeEach
-    void setUp() {
-        azureCdnService = new AzureCdnServiceImpl(applicationConfiguration);
-    }
-
     @Test
-    void upload_ShouldReturnCorrectUri_WhenFileExists() throws IOException {
+    @SneakyThrows
+    void upload_ShouldReturnCorrectUri_WhenFileExists() {
         Path tempFile = Files.createTempFile("test", ".txt");
         Files.write(tempFile, "test content".getBytes());
         File file = tempFile.toFile();
