@@ -17,7 +17,7 @@ import java.net.URI;
 
 @Service
 @Slf4j
-//@GDPRCompliantCdn
+@GDPRCompliantCdn
 @ConditionalOnEnabledCdnProvider("azure")
 @RequiredArgsConstructor
 public class AzureCdnServiceImpl implements CdnService {
