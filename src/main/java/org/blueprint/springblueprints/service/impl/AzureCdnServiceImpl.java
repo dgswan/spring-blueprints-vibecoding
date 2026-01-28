@@ -1,9 +1,11 @@
 package org.blueprint.springblueprints.service.impl;
 
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.blueprint.springblueprints.annotations.ConditionalOnEnabledCdnProvider;
 import org.blueprint.springblueprints.annotations.GDPRCompliantCdn;
+import org.blueprint.springblueprints.config.ApplicationConfiguration;
 import org.blueprint.springblueprints.service.CdnService;
 import org.springframework.stereotype.Service;
 import org.springframework.util.FileCopyUtils;
@@ -17,7 +19,10 @@ import java.net.URI;
 @Slf4j
 //@GDPRCompliantCdn
 @ConditionalOnEnabledCdnProvider("azure")
+@RequiredArgsConstructor
 public class AzureCdnServiceImpl implements CdnService {
+
+    private final ApplicationConfiguration applicationConfiguration;
 
     @Override
     public URI upload(File file) {

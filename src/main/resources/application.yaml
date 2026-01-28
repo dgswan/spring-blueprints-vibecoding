@@ -3,6 +3,10 @@ spring:
     name: spring-blueprints
 
 blueprint-config:
+  features:
+    - GDPR-verification
+    - preview-mode
+  primary-cdn-provider: azure
   cdn-providers:
     azure:
       enabled: true
