@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: spring-blueprints
+
+blueprint-config:
+  cdn-providers:
+    azure:
+      enabled: true
+    tencent:
+      enabled: true
+    cloud-front:
+      enabled: false
+
+logging:
+  level:
+    org.blueprint.springblueprints.annotations.OnCdnProviderEnabledCondition: TRACE
