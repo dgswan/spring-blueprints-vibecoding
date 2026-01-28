@@ -12,11 +12,13 @@ import java.io.File;
 
 @Service
 @Slf4j
-@RequiredArgsConstructor
 public class GDPRFileServiceImpl implements GDPRFileService {
 
-    @GDPRCompliantCdn
     private final CdnService cdnService;
+
+    public GDPRFileServiceImpl(@GDPRCompliantCdn CdnService cdnService) {
+        this.cdnService = cdnService;
+    }
 
     @Override
     public void check(File file) {
